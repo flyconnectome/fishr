@@ -80,6 +80,6 @@ conn
 #>   https://neuprint-fish2.janelia.org
 #> with default dataset:
 #>    fish2 
-#> Login active since: Thu, 15 Oct 2026 11:26:26 GMT
+#> Login active since: Thu, 31 Dec 2026 19:56:41 GMT
 # }
 ```

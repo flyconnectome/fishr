@@ -67,40 +67,41 @@ Other data-queries:
 ``` r
 # \donttest{
 head(fish_neuprint_meta("RGC"))
+#> Warning: Clio dataset lookup failed; falling back to baked-in neuprint settings for `fish2`. Clio-backed functionality may be unavailable in this session.
 #>      bodyid post pre downstream upstream synweight axonIn dendriteIn axonOut
-#> 1 110847565   13 102        105       13       118     10          3     105
-#> 2 111011778   14 147        158       14       172     13          1     158
+#> 1 113640420    6  88         88        6        94      6          0      88
+#> 2 100044191   24 112        119       24       143     18          6     119
 #> 3 100046022   21 194        202       21       223     19          2     202
-#> 4 100061403   36 168        177       36       213     34          2     177
-#> 5 100063360   55 309        334       55       389     52          3     334
-#> 6 100106910   12 142        148       12       160     11          1     148
-#>   dendriteOut nsoma somaSide    statusLabel group  name type
-#> 1           0     0     <NA> Sensory Anchor     0 RGC_R  RGC
-#> 2           0     0     <NA> Sensory Anchor     0 RGC_R  RGC
-#> 3           0     0     <NA> Sensory Anchor     0 RGC_R  RGC
-#> 4           0     0     <NA> Sensory Anchor     0 RGC_R  RGC
-#> 5           0     0     <NA> Sensory Anchor     0 RGC_R  RGC
-#> 6           0     0     <NA> Sensory Anchor     0 RGC_R  RGC
-#>   connectivityTypeV11 connectivityType perNodeSc proposedType keywords class
-#> 1                <NA>             <NA>        NA         <NA>     <NA>  <NA>
-#> 2                <NA>             <NA>        NA         <NA>     <NA>  <NA>
-#> 3                <NA>             <NA>        NA         <NA>     <NA>  <NA>
-#> 4                <NA>             <NA>        NA         <NA>     <NA>  <NA>
-#> 5                <NA>             <NA>        NA         <NA>     <NA>  <NA>
-#> 6                <NA>             <NA>        NA         <NA>     <NA>  <NA>
-#>   comment somaLocation somaId somaVoxels zapbenchId
-#> 1    <NA>         <NA>     NA         NA         NA
-#> 2    <NA>         <NA>     NA         NA         NA
-#> 3    <NA>         <NA>     NA         NA         NA
-#> 4    <NA>         <NA>     NA         NA         NA
-#> 5    <NA>         <NA>     NA         NA         NA
-#> 6    <NA>         <NA>     NA         NA         NA
-#>   closestLandmarkDistanceMicrons tosomaLocation status  voxels  soma
-#> 1                             NA           <NA> Anchor 4580954 FALSE
-#> 2                             NA           <NA> Anchor 4697626 FALSE
-#> 3                             NA           <NA> Anchor 5945526 FALSE
-#> 4                             NA           <NA> Anchor 7070914 FALSE
-#> 5                             NA           <NA> Anchor 8442180 FALSE
-#> 6                             NA           <NA> Anchor 6493266 FALSE
+#> 4 100047362   10  16         16       10        26      3          7      16
+#> 5 100061403   36 168        177       36       213     34          2     177
+#> 6 100063360   55 309        334       55       389     52          3     334
+#>   dendriteOut nsoma  name    statusLabel type connectivityTypeV11 somaSide
+#> 1           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
+#> 2           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
+#> 3           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
+#> 4           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
+#> 5           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
+#> 6           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
+#>   perNodeSc group rootSide proposedType keywords class comment somaLocation
+#> 1        NA     0     <NA>         <NA>     <NA>  <NA>    <NA>             
+#> 2        NA     0        L         <NA>     <NA>  <NA>    <NA>             
+#> 3        NA     0        L         <NA>     <NA>  <NA>    <NA>             
+#> 4        NA     0        L         <NA>     <NA>  <NA>    <NA>             
+#> 5        NA     0        L         <NA>     <NA>  <NA>    <NA>             
+#> 6        NA     0     <NA>         <NA>     <NA>  <NA>    <NA>             
+#>   somaId somaVoxels zapbenchId closestLandmarkDistanceMicrons nmfOverlap
+#> 1     NA         NA         NA                             NA         NA
+#> 2     NA         NA         NA                             NA         NA
+#> 3     NA         NA         NA                             NA         NA
+#> 4     NA         NA         NA                             NA         NA
+#> 5     NA         NA         NA                             NA         NA
+#> 6     NA         NA         NA                             NA         NA
+#>   nmfTraceId tosomaLocation status  voxels  soma
+#> 1         NA           <NA> Anchor 3649882 FALSE
+#> 2         NA           <NA> Anchor 5430487 FALSE
+#> 3         NA           <NA> Anchor 5945526 FALSE
+#> 4         NA           <NA> Anchor 3220594 FALSE
+#> 5         NA           <NA> Anchor 7070914 FALSE
+#> 6         NA           <NA> Anchor 8442180 FALSE
 # }
 ```

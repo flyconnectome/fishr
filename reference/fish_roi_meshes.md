@@ -68,7 +68,7 @@ Other 3d-meshes-skeletons:
 # \donttest{
 fish_roi_meshes(c("Midbrain", "Hindbrain"), .progress = "none")
 #>  shapelist3d object with 2 items:
-#> [[1]] mesh3d object with 288612 vertices, 577186 triangles.
-#> [[2]] mesh3d object with 282739 vertices, 565580 triangles.
+#> [[1]] mesh3d object with 81619 vertices, 163576 triangles.
+#> [[2]] mesh3d object with 77259 vertices, 154556 triangles.
 # }
 ```
