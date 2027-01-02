@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">fishr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,10 +33,26 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="fishr-development-version">fishr (development version)<a class="anchor" aria-label="anchor" href="#fishr-development-version"></a></h2>
-<ul><li>
-<code><a href="../reference/read_fish_neurons.html">read_fish_neurons()</a></code> and <code><a href="../reference/fish_roi_meshes.html">fish_roi_meshes()</a></code> now expect fish2 skeletons and ROI meshes in nm, matching the change on the fish2 neuprint server (September 2026). Previously the default <code>units = "nm"</code> output was 16x too large. Skeleton radii are now also correctly scaled for every <code>units</code> option. Skeleton units are read from the neuprint <code>Meta</code> node’s <code>skeletonCoordinateResolutionNm</code> field, falling back to 16 x 16 x 15 nm voxels when it is absent.</li>
+<h2 class="pkg-version" data-toc-text="0.4.0" id="fishr-040">fishr 0.4.0<a class="anchor" aria-label="anchor" href="#fishr-040"></a></h2>
+<p>Skeletons and ROI meshes now have the correct scale again after a change on the fish2 neuprint server. <strong>All users of <code><a href="../reference/read_fish_neurons.html">read_fish_neurons()</a></code> or <code><a href="../reference/fish_roi_meshes.html">fish_roi_meshes()</a></code> should upgrade</strong>: with earlier versions both functions now return coordinates about 16x too large.</p>
+<div class="section level3">
+<h3 id="whats-changed-0-4-0">What’s Changed<a class="anchor" aria-label="anchor" href="#whats-changed-0-4-0"></a></h3>
+<ul><li>Fix the scale of <code><a href="../reference/read_fish_neurons.html">read_fish_neurons()</a></code> and <code><a href="../reference/fish_roi_meshes.html">fish_roi_meshes()</a></code>. Since September 2026 the fish2 neuprint server returns skeletons and ROI meshes in nm rather than 16 x 16 x 15 nm voxels, so earlier versions of fishr give the wrong result for every value of <code>units</code>. Skeleton radii are now converted along with the coordinates. By <a href="https://github.com/jefferis" class="external-link">@jefferis</a> in <a href="https://github.com/flyconnectome/fishr/pull/10" class="external-link uri">https://github.com/flyconnectome/fishr/pull/10</a>
+</li>
+<li>
+<code><a href="../reference/read_fish_neurons.html">read_fish_neurons()</a></code> reads the skeleton units from the <code>skeletonCoordinateResolutionNm</code> field of the neuprint <code>Meta</code> node, assuming 16 x 16 x 15 nm voxels when it is absent. By <a href="https://github.com/jefferis" class="external-link">@jefferis</a> in <a href="https://github.com/flyconnectome/fishr/pull/12" class="external-link uri">https://github.com/flyconnectome/fishr/pull/12</a>
+</li>
+<li>
+<code><a href="../reference/fish_somapos.html">fish_soma_side()</a></code> implements <code>method = "manual"</code>, which reads the neuprint <code>somaSide</code> column. The default <code>method = "auto"</code> now uses <code>somaSide</code> first, then <code>instance</code>, then <code>position</code>, so some bodies may be assigned a different side than before. By <a href="https://github.com/jefferis" class="external-link">@jefferis</a></li>
+<li>
+<code><a href="../reference/fish_ids.html">fish_ids()</a></code> accepts a single string of comma or space separated ids, e.g. pasted from neuroglancer. Round numeric ids such as 100000 are no longer returned in scientific notation (<code>"1e+05"</code>). By <a href="https://github.com/jefferis" class="external-link">@jefferis</a> in <a href="https://github.com/flyconnectome/fishr/pull/8" class="external-link uri">https://github.com/flyconnectome/fishr/pull/8</a>
+</li>
+<li>Re-export <code><a href="https://natverse.org/malevnc/reference/flyem_shorten_url.html" class="external-link">flyem_shorten_url()</a></code> and <code><a href="https://natverse.org/malevnc/reference/flyem_shorten_url.html" class="external-link">flyem_expand_url()</a></code> from malevnc. By <a href="https://github.com/jefferis" class="external-link">@jefferis</a> in <a href="https://github.com/flyconnectome/fishr/pull/8" class="external-link uri">https://github.com/flyconnectome/fishr/pull/8</a>
+</li>
+<li>Fix <code><a href="../reference/fish_somapos.html">fish_somapos()</a></code> error when none of the bodies has a soma location; it now returns rows of <code>NA</code>. Metadata with only a <code>tosomaLocation</code> column is also accepted. By <a href="https://github.com/jefferis" class="external-link">@jefferis</a> in <a href="https://github.com/flyconnectome/fishr/pull/11" class="external-link uri">https://github.com/flyconnectome/fishr/pull/11</a>
+</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="fishr-030">fishr 0.3.0<a class="anchor" aria-label="anchor" href="#fishr-030"></a></h2>
 <p>Several new features including a L/R-side classifier, soma-position helpers and a unified xyz coordinate converter, plus DVID body lookup at points.</p>

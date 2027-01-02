@@ -69,26 +69,26 @@ Other data-queries:
 head(fish_neuprint_meta("RGC"))
 #> Warning: Clio dataset lookup failed; falling back to baked-in neuprint settings for `fish2`. Clio-backed functionality may be unavailable in this session.
 #>      bodyid post pre downstream upstream synweight axonIn dendriteIn axonOut
-#> 1 113640420    6  88         88        6        94      6          0      88
+#> 1 112158645   44 280        294       44       338     34         10     294
 #> 2 100044191   24 112        119       24       143     18          6     119
 #> 3 100046022   21 194        202       21       223     19          2     202
 #> 4 100047362   10  16         16       10        26      3          7      16
 #> 5 100061403   36 168        177       36       213     34          2     177
 #> 6 100063360   55 309        334       55       389     52          3     334
-#>   dendriteOut nsoma  name    statusLabel type connectivityTypeV11 somaSide
-#> 1           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
-#> 2           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
-#> 3           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
-#> 4           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
-#> 5           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
-#> 6           0     0 RGC_R Sensory Anchor  RGC                <NA>     <NA>
-#>   perNodeSc group rootSide proposedType keywords class comment somaLocation
-#> 1        NA     0     <NA>         <NA>     <NA>  <NA>    <NA>             
-#> 2        NA     0        L         <NA>     <NA>  <NA>    <NA>             
-#> 3        NA     0        L         <NA>     <NA>  <NA>    <NA>             
-#> 4        NA     0        L         <NA>     <NA>  <NA>    <NA>             
-#> 5        NA     0        L         <NA>     <NA>  <NA>    <NA>             
-#> 6        NA     0     <NA>         <NA>     <NA>  <NA>    <NA>             
+#>   dendriteOut nsoma connectivityTypeV11 group  name somaSide    statusLabel
+#> 1           0     0                <NA>     0 RGC_R     <NA> Sensory Anchor
+#> 2           0     0                <NA>     0 RGC_R     <NA> Sensory Anchor
+#> 3           0     0                <NA>     0 RGC_R     <NA> Sensory Anchor
+#> 4           0     0                <NA>     0 RGC_R     <NA> Sensory Anchor
+#> 5           0     0                <NA>     0 RGC_R     <NA> Sensory Anchor
+#> 6           0     0                <NA>     0 RGC_R     <NA> Sensory Anchor
+#>   type proposedType perNodeSc rootSide keywords class comment somaLocation
+#> 1  RGC         <NA>        NA        L     <NA>  <NA>    <NA>             
+#> 2  RGC         <NA>        NA        L     <NA>  <NA>    <NA>             
+#> 3  RGC         <NA>        NA        L     <NA>  <NA>    <NA>             
+#> 4  RGC         <NA>        NA        L     <NA>  <NA>    <NA>             
+#> 5  RGC         <NA>        NA        L     <NA>  <NA>    <NA>             
+#> 6  RGC         <NA>        NA     <NA>     <NA>  <NA>    <NA>             
 #>   somaId somaVoxels zapbenchId closestLandmarkDistanceMicrons nmfOverlap
 #> 1     NA         NA         NA                             NA         NA
 #> 2     NA         NA         NA                             NA         NA
@@ -97,7 +97,7 @@ head(fish_neuprint_meta("RGC"))
 #> 5     NA         NA         NA                             NA         NA
 #> 6     NA         NA         NA                             NA         NA
 #>   nmfTraceId tosomaLocation status  voxels  soma
-#> 1         NA           <NA> Anchor 3649882 FALSE
+#> 1         NA           <NA> Anchor 8875806 FALSE
 #> 2         NA           <NA> Anchor 5430487 FALSE
 #> 3         NA           <NA> Anchor 5945526 FALSE
 #> 4         NA           <NA> Anchor 3220594 FALSE

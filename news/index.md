@@ -1,16 +1,56 @@
 # Changelog
 
-## fishr (development version)
+## fishr 0.4.0
 
-- [`read_fish_neurons()`](https://flyconnectome.github.io/fishr/reference/read_fish_neurons.md)
+Skeletons and ROI meshes now have the correct scale again after a change
+on the fish2 neuprint server. **All users of
+[`read_fish_neurons()`](https://flyconnectome.github.io/fishr/reference/read_fish_neurons.md)
+or
+[`fish_roi_meshes()`](https://flyconnectome.github.io/fishr/reference/fish_roi_meshes.md)
+should upgrade**: with earlier versions both functions now return
+coordinates about 16x too large.
+
+### What’s Changed
+
+- Fix the scale of
+  [`read_fish_neurons()`](https://flyconnectome.github.io/fishr/reference/read_fish_neurons.md)
   and
-  [`fish_roi_meshes()`](https://flyconnectome.github.io/fishr/reference/fish_roi_meshes.md)
-  now expect fish2 skeletons and ROI meshes in nm, matching the change
-  on the fish2 neuprint server (September 2026). Previously the default
-  `units = "nm"` output was 16x too large. Skeleton radii are now also
-  correctly scaled for every `units` option. Skeleton units are read
-  from the neuprint `Meta` node’s `skeletonCoordinateResolutionNm`
-  field, falling back to 16 x 16 x 15 nm voxels when it is absent.
+  [`fish_roi_meshes()`](https://flyconnectome.github.io/fishr/reference/fish_roi_meshes.md).
+  Since September 2026 the fish2 neuprint server returns skeletons and
+  ROI meshes in nm rather than 16 x 16 x 15 nm voxels, so earlier
+  versions of fishr give the wrong result for every value of `units`.
+  Skeleton radii are now converted along with the coordinates. By
+  [@jefferis](https://github.com/jefferis) in
+  <https://github.com/flyconnectome/fishr/pull/10>
+- [`read_fish_neurons()`](https://flyconnectome.github.io/fishr/reference/read_fish_neurons.md)
+  reads the skeleton units from the `skeletonCoordinateResolutionNm`
+  field of the neuprint `Meta` node, assuming 16 x 16 x 15 nm voxels
+  when it is absent. By [@jefferis](https://github.com/jefferis) in
+  <https://github.com/flyconnectome/fishr/pull/12>
+- [`fish_soma_side()`](https://flyconnectome.github.io/fishr/reference/fish_somapos.md)
+  implements `method = "manual"`, which reads the neuprint `somaSide`
+  column. The default `method = "auto"` now uses `somaSide` first, then
+  `instance`, then `position`, so some bodies may be assigned a
+  different side than before. By
+  [@jefferis](https://github.com/jefferis)
+- [`fish_ids()`](https://flyconnectome.github.io/fishr/reference/fish_ids.md)
+  accepts a single string of comma or space separated ids, e.g. pasted
+  from neuroglancer. Round numeric ids such as 100000 are no longer
+  returned in scientific notation (`"1e+05"`). By
+  [@jefferis](https://github.com/jefferis) in
+  <https://github.com/flyconnectome/fishr/pull/8>
+- Re-export
+  [`flyem_shorten_url()`](https://natverse.org/malevnc/reference/flyem_shorten_url.html)
+  and
+  [`flyem_expand_url()`](https://natverse.org/malevnc/reference/flyem_shorten_url.html)
+  from malevnc. By [@jefferis](https://github.com/jefferis) in
+  <https://github.com/flyconnectome/fishr/pull/8>
+- Fix
+  [`fish_somapos()`](https://flyconnectome.github.io/fishr/reference/fish_somapos.md)
+  error when none of the bodies has a soma location; it now returns rows
+  of `NA`. Metadata with only a `tosomaLocation` column is also
+  accepted. By [@jefferis](https://github.com/jefferis) in
+  <https://github.com/flyconnectome/fishr/pull/11>
 
 ## fishr 0.3.0
 
